@@ -20,19 +20,11 @@ jobs:
           gradle-version: 9.5.1
 
       - name: Build
-        run: |
-          echo "Dateien im Repository:"
-          find . -not -path './.git/*' -not -path './.git' | head -n 80
-          SG=$(grep -rl "duel-analyzer" --include=settings.gradle . | head -n 1)
-          if [ -z "$SG" ]; then
-            echo "FEHLER: Das Projekt duel-analyzer wurde im Repository nicht gefunden"
-            exit 1
-          fi
-          cd "$(dirname "$SG")"
-          gradle build
+        working-directory: clutch-1.21.9-1.21.11
+        run: gradle build --stacktrace
 
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
-          name: duel-analyzer
-          path: "**/build/libs/*.jar"
+          name: clutch-mod
+          path: clutch-1.21.9-1.21.11/build/libs/*.jar
